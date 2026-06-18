@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Fade-in animation for page load */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.5s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased cubic-bezier(0.4, 0, 0.2, 1)">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 -translate-x-full transform bg-slate-900 text-slate-300 transition-transform duration-300 ease-in-out lg:static lg:translate-x-0 flex flex-col justify-between border-r border-slate-800">
+            <div>
+                <div class="flex h-16 items-center justify-between px-6 border-b border-slate-800">
+                    <div class="flex items-center gap-2 font-bold text-white text-xl tracking-wider">
+                        <i data-lucide="store" class="text-indigo-400 w-6 h-6"></i>
+                        <span>SHOP<span class="text-indigo-400">HQ</span></span>
+                    </div>
+                    <button id="close-sidebar" class="lg:hidden text-slate-400 hover:text-white transition-colors">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <nav class="p-4 space-y-1">
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-indigo-600 text-white font-medium transition-all duration-200 shadow-lg shadow-indigo-600/20">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition-all duration-200 group">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 text-slate-400 group-hover:text-indigo-400 transition-colors"></i>
+                        <span>Orders</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition-all duration-200 group">
+                        <i data-lucide="package" class="w-5 h-5 text-slate-400 group-hover:text-indigo-400 transition-colors"></i>
+                        <span>Products</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition-all duration-200 group">
+                        <i data-lucide="users" class="w-5 h-5 text-slate-400 group-hover:text-indigo-400 transition-colors"></i>
+                        <span>Customers</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition-all duration-200 group">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5 text-slate-400 group-hover:text-indigo-400 transition-colors"></i>
+                        <span>Reports</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-slate-800">
+                <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 hover:text-white transition-all duration-200 group">
+                    <i data-lucide="settings" class="w-5 h-5 text-slate-400 group-hover:text-indigo-400 transition-colors"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </aside>
+
+        <div id="sidebar-overlay" class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm hidden lg:hidden transition-opacity duration-300"></div>
+
+        <div class="flex flex-1 flex-col overflow-y-auto overflow-x-hidden">
+            
+            <header class="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-200 bg-white px-6 shadow-sm">
+                <div class="flex items-center gap-4 flex-1">
+                    <button id="open-sidebar" class="lg:hidden text-slate-600 hover:text-slate-900 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    
+                    <div class="relative w-full max-w-md hidden sm:block">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </span>
+                        <input type="text" placeholder="Search transactions, products, feedback..." class="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-10 pr-4 text-sm text-slate-900 outline-none transition-all focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100">
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="relative p-2 rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition-all duration-200">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-indigo-600"></span>
+                    </button>
+
+                    <button class="relative p-2 rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition-all duration-200">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                        <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-rose-500 animate-pulse"></span>
+                    </button>
+
+                    <hr class="w-px h-6 bg-slate-200">
+
+                    <div class="relative">
+                        <button id="profile-menu-btn" class="flex items-center gap-2 p-1 rounded-full hover:bg-slate-100 transition-all duration-200 focus:outline-none">
+                            <img class="h-8 w-8 rounded-full object-cover ring-2 ring-indigo-500/20" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User profile">
+                        </button>
+                        <div id="profile-menu" class="absolute right-0 mt-2 w-48 origin-top-right rounded-xl bg-white p-1 shadow-lg ring-1 ring-slate-200 hidden transform scale-95 opacity-0 transition-all duration-200">
+                            <a href="#" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 rounded-lg">Your Profile</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 rounded-lg">Sign Out</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 p-6 space-y-6 animate-fade-in">
+                
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-5">
+                    <div>
+                        <h1 class="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">Admin Dashboard</h1>
+                        <p class="text-sm text-slate-500 mt-1">Manage your store effectively, view analytics, and process orders.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition-all hover:bg-slate-50 active:scale-95">
+                            <i data-lucide="file-text" class="w-4 h-4 text-slate-500"></i>
+                            Generate Report
+                        </button>
+                        <button class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-indigo-700 active:scale-95 shadow-indigo-600/10">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Add Product
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid gap-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+                    <div class="group relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-slate-500">Total Orders</span>
+                            <div class="rounded-lg bg-blue-50 p-2 text-blue-600 group-hover:bg-blue-100 transition-colors">
+                                <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-baseline justify-between">
+                            <span class="text-2xl font-bold text-slate-900">1,482</span>
+                            <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded flex items-center gap-0.5">
+                                <i data-lucide="trending-up" class="w-3 h-3"></i> +12.2%
+                            </span>
+                        </div>
+                    </div>
+                    <div class="group relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-slate-500">Total Revenue</span>
+                            <div class="rounded-lg bg-emerald-50 p-2 text-emerald-600 group-hover:bg-emerald-100 transition-colors">
+                                <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-baseline justify-between">
+                            <span class="text-2xl font-bold text-slate-900">$48,259</span>
+                            <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded flex items-center gap-0.5">
+                                <i data-lucide="trending-up" class="w-3 h-3"></i> +8.4%
+                            </span>
+                        </div>
+                    </div>
+                    <div class="group relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-slate-500">New Customers</span>
+                            <div class="rounded-lg bg-violet-50 p-2 text-violet-600 group-hover:bg-violet-100 transition-colors">
+                                <i data-lucide="user-plus" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-baseline justify-between">
+                            <span class="text-2xl font-bold text-slate-900">384</span>
+                            <span class="text-xs font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded flex items-center gap-0.5">
+                                <i data-lucide="trending-down" class="w-3 h-3"></i> -2.1%
+                            </span>
+                        </div>
+                    </div>
+                    <div class="group relative rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-slate-500">Products in Stock</span>
+                            <div class="rounded-lg bg-amber-50 p-2 text-amber-600 group-hover:bg-amber-100 transition-colors">
+                                <i data-lucide="boxes" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-baseline justify-between">
+                            <span class="text-2xl font-bold text-slate-900">2,841</span>
+                            <span class="text-xs font-medium text-slate-400">Items active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid gap-6 grid-cols-1 lg:grid-cols-3">
+                    <div class="lg:col-span-2 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Sales Overview</h3>
+                                <p class="text-xs text-slate-400">Monthly breakdown of store revenue performance</p>
+                            </div>
+                            <select class="rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 outline-none hover:bg-slate-50 focus:border-indigo-500">
+                                <option>Last 12 Months</option>
+                                <option>Last 6 Months</option>
+                                <option>Last 30 Days</option>
+                            </select>
+                        </div>
+                        <div class="relative flex h-64 items-end justify-between gap-2 pt-6 px-2 border-b border-slate-100">
+                            <div class="w-full bg-slate-100 rounded-t-md hover:bg-indigo-500 transition-colors duration-300" style="height: 40%"></div>
+                            <div class="w-full bg-slate-100 rounded-t-md hover:bg-indigo-500 transition-colors duration-300" style="height: 55%"></div>
+                            <div class="w-full bg-indigo-100 rounded-t-md hover:bg-indigo-500 transition-colors duration-300" style="height: 75%"></div>
+                            <div class="w-full bg-slate-100 rounded-t-md hover:bg-indigo-500 transition-colors duration-300" style="height: 60%"></div>
+                            <div class="w-full bg-slate-100 rounded-t-md hover:bg-indigo-500 transition-colors duration-300" style="height: 85%"></div>
+                            <div class="w-full bg-indigo-600 rounded-t-md transition-colors duration-300" style="height: 95%"></div>
+                            <div class="absolute inset-0 flex flex-col justify-between pointer-events-none opacity-25">
+                                <div class="w-full border-t border-dashed border-slate-300"></div>
+                                <div class="w-full border-t border-dashed border-slate-300"></div>
+                                <div class="w-full border-t border-dashed border-slate-300"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-[10px] font-medium text-slate-400 mt-2 px-1">
+                            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900">Traffic Source</h3>
+                            <p class="text-xs text-slate-400">Where your visitors originate from</p>
+                        </div>
+                        <div class="my-6 flex justify-center items-center">
+                            <div class="relative w-40 h-40 rounded-full border-8 border-slate-100 flex items-center justify-center before:content-[''] before:absolute before:inset-0 before:rounded-full before:border-8 before:border-indigo-600 before:border-t-transparent before:border-r-transparent rotate-45">
+                                <div class="-rotate-45 text-center">
+                                    <span class="text-2xl font-bold text-slate-900">64%</span>
+                                    <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Direct</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 border-t border-slate-100 pt-4 text-center">
+                            <div>
+                                <span class="inline-block w-2 h-2 rounded-full bg-indigo-600 mr-1"></span>
+                                <span class="text-xs font-medium text-slate-600">64%</span>
+                                <p class="text-[10px] text-slate-400">Direct</p>
+                            </div>
+                            <div>
+                                <span class="inline-block w-2 h-2 rounded-full bg-amber-400 mr-1"></span>
+                                <span class="text-xs font-medium text-slate-600">22%</span>
+                                <p class="text-[10px] text-slate-400">Search</p>
+                            </div>
+                            <div>
+                                <span class="inline-block w-2 h-2 rounded-full bg-slate-300 mr-1"></span>
+                                <span class="text-xs font-medium text-slate-600">14%</span>
+                                <p class="text-[10px] text-slate-400">Social</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-slate-100">
+                        <h3 class="text-base font-bold text-slate-900">Recent Orders</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse whitespace-nowrap">
+                            <thead>
+                                <tr class="bg-slate-50/75 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                                    <th class="px-6 py-3">Order ID</th>
+                                    <th class="px-6 py-3">Customer Name</th>
+                                    <th class="px-6 py-3">Product</th>
+                                    <th class="px-6 py-3">Date</th>
+                                    <th class="px-6 py-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-sm text-slate-600">
+                                <tr class="hover:bg-slate-50/80 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-indigo-600">#ORD-94821</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt="" class="w-7 h-7 rounded-full object-cover">
+                                            <span class="font-medium text-slate-900">Sarah Jenkins</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">Leather Messenger Bag</td>
+                                    <td class="px-6 py-4 text-slate-400">June 18, 2026</td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">Delivered</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/80 transition-colors">
+                                    <td class="px-6 py-4 font-medium text-indigo-600">#ORD-84102</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="" class="w-7 h-7 rounded-full object-cover">
+                                            <span class="font-medium text-slate-900">Marcus Vance</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">Wireless ANC Headphones</td>
+                                    <td class="px-6 py-4 text-slate-400">June 17, 2026</td>
+                                    <td class="px-6 py-4">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700">Processing</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900">Featured Products</h3>
+                    <div class="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                        <div class="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-md">
+                            <div class="relative overflow-hidden bg-slate-100 aspect-video">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Product" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <span class="absolute top-3 right-3 rounded-full bg-emerald-500 px-2.5 py-1 text-xs font-semibold text-white shadow-sm">In Stock</span>
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">Premium Over-Ear Headphones</h4>
+                                <div class="mt-4 flex items-center justify-between">
+                                    <span class="text-lg font-extrabold text-slate-900">$299.00</span>
+                                    <span class="text-xs text-slate-400">84 units left</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-md">
+                            <div class="relative overflow-hidden bg-slate-100 aspect-video">
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Product" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <span class="absolute top-3 right-3 rounded-full bg-emerald-500 px-2.5 py-1 text-xs font-semibold text-white shadow-sm">In Stock</span>
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">Minimalist Quartz Watch</h4>
+                                <div class="mt-4 flex items-center justify-between">
+                                    <span class="text-lg font-extrabold text-slate-900">$145.00</span>
+                                    <span class="text-xs text-slate-400">12 units left</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-md">
+                            <div class="relative overflow-hidden bg-slate-100 aspect-video">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Product" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <span class="absolute top-3 right-3 rounded-full bg-rose-500 px-2.5 py-1 text-xs font-semibold text-white shadow-sm">Low Stock</span>
+                            </div>
+                            <div class="p-5">
+                                <h4 class="font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">Athletic Performance Sneakers</h4>
+                                <div class="mt-4 flex items-center justify-between">
+                                    <span class="text-lg font-extrabold text-slate-900">$89.00</span>
+                                    <span class="text-xs text-rose-500 font-medium">Only 3 left</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <footer class="mt-auto border-t border-slate-200 bg-white px-6 py-4 text-center text-xs font-medium text-slate-400">
+                Built with Tailwind CSS – Your Store Name © 2026
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Responsive Mobile Sidebar Logic
+        const sidebar = document.getElementById('sidebar');
+        const openBtn = document.getElementById('open-sidebar');
+        const closeBtn = document.getElementById('close-sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        openBtn.addEventListener('click', toggleSidebar);
+        closeBtn.addEventListener('click', toggleSidebar);
+        overlay.addEventListener('click', toggleSidebar);
+
+        // Simple Dropdown Toggle for Profile Panel
+        const profileBtn = document.getElementById('profile-menu-btn');
+        const profileMenu = document.getElementById('profile-menu');
+
+        profileBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isHidden = profileMenu.classList.contains('hidden');
+            if(isHidden) {
+                profileMenu.classList.remove('hidden');
+                setTimeout(() => {
+                    profileMenu.classList.remove('scale-95', 'opacity-0');
+                    profileMenu.classList.add('scale-100', 'opacity-100');
+                }, 10);
+            } else {
+                profileMenu.classList.remove('scale-100', 'opacity-100');
+                profileMenu.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => profileMenu.classList.add('hidden'), 200);
+            }
+        });
+
+        window.addEventListener('click', () => {
+            if(!profileMenu.classList.contains('hidden')) {
+                profileMenu.classList.remove('scale-100', 'opacity-100');
+                profileMenu.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => profileMenu.classList.add('hidden'), 200);
+            }
+        });
+    </script>
+</body>
+</html>
